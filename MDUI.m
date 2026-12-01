@@ -2,6 +2,7 @@
 #import "MDPreferences.h"
 
 #import <QuartzCore/QuartzCore.h>
+#import <objc/runtime.h>
 
 static UIColor *MDPink(void) {
 	return [UIColor colorWithRed:0.98 green:0.20 blue:0.35 alpha:1.0];
@@ -252,7 +253,7 @@ static UIButton *MDButton(NSString *title, BOOL primary) {
 	overlay.menuSelection = selection;
 
 	CGFloat width = MIN(window.bounds.size.width - 32.0, 380.0);
-	CGFloat height = 650.0;
+	CGFloat height = 716.0;
 	[overlay buildCardWithHeight:height bottom:YES];
 	UIView *card = overlay.card;
 
@@ -276,6 +277,7 @@ static UIButton *MDButton(NSString *title, BOOL primary) {
 		@{@"icon": @"magnifyingglass", @"color": [UIColor systemPurpleColor], @"title": @"Search by Name", @"sub": @"Find a track on YouTube"},
 		@{@"icon": @"list.bullet", @"color": [UIColor systemOrangeColor], @"title": @"Batch Download", @"sub": @"Paste several links at once"},
 		@{@"icon": @"text.bubble", @"color": [UIColor systemGreenColor], @"title": @"Fix Lyrics", @"sub": @"Add lyrics to existing songs"},
+		@{@"icon": @"wifi", @"color": [UIColor systemIndigoColor], @"title": @"Share on Wi-Fi", @"sub": @"Let another phone listen with you"},
 		@{@"icon": @"gearshape", @"color": [UIColor systemGrayColor], @"title": @"Settings", @"sub": @"Lyrics, artwork, format"},
 		@{@"icon": @"questionmark.circle", @"color": [UIColor systemTealColor], @"title": @"Help", @"sub": @"How MusicDrop works"},
 		@{@"icon": @"ladybug.fill", @"color": [UIColor systemRedColor], @"title": @"Lyrics Debug", @"sub": @"Dump Music lyrics classes to the log"},
@@ -666,6 +668,62 @@ static UIButton *MDButton(NSString *title, BOOL primary) {
 	}];
 }
 
++ (void)showShareInWindow:(UIWindow *)window url:(NSString *)url count:(NSUInteger)count {
+	if (!window) {
+		return;
+	}
+	MDOverlayView *overlay = [[MDOverlayView alloc] initWithFrame:window.bounds];
+	[overlay buildCardWithHeight:280.0 bottom:NO];
+	UIView *card = overlay.card;
+	CGFloat width = CGRectGetWidth(card.bounds);
+
+	MDAddGradientIcon(card, 18, 16, 46);
+	UILabel *title = [[UILabel alloc] initWithFrame:CGRectMake(74, 20, width - 90, 26)];
+	title.text = @"Share on Wi-Fi";
+	title.textColor = MDText();
+	title.font = [UIFont systemFontOfSize:18 weight:UIFontWeightBold];
+	[card addSubview:title];
+
+	UILabel *message = [[UILabel alloc] initWithFrame:CGRectMake(20, 72, width - 40, 34)];
+	message.text = [NSString stringWithFormat:
+		@"%lu song%@ ready. On another phone on the same Wi-Fi, open this link in Safari.",
+		(unsigned long)count, count == 1 ? @"" : @"s"];
+	message.textColor = MDSubtext();
+	message.font = [UIFont systemFontOfSize:12];
+	message.numberOfLines = 2;
+	[card addSubview:message];
+
+	UITextView *link = [[UITextView alloc] initWithFrame:CGRectMake(20, 112, width - 40, 56)];
+	link.text = url;
+	link.textColor = MDText();
+	link.font = [UIFont systemFontOfSize:12];
+	link.backgroundColor = MDRowColor();
+	link.layer.cornerRadius = 10.0;
+	link.editable = NO;
+	link.selectable = YES;
+	[card addSubview:link];
+
+	UIButton *copy = MDButton(@"Copy Link", YES);
+	copy.frame = CGRectMake(20, 180, width - 40, 44);
+	[copy addTarget:overlay action:@selector(copyShareLink:) forControlEvents:UIControlEventTouchUpInside];
+	overlay.inputField = nil;
+	objc_setAssociatedObject(copy, @"url", url, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+	[card addSubview:copy];
+
+	UIButton *done = MDButton(@"Done", NO);
+	done.frame = CGRectMake(20, 230, width - 40, 38);
+	[done addTarget:overlay action:@selector(cancelTapped:) forControlEvents:UIControlEventTouchUpInside];
+	[card addSubview:done];
+
+	[window addSubview:overlay];
+	overlay.alpha = 0.0;
+	card.transform = CGAffineTransformMakeScale(0.94, 0.94);
+	[UIView animateWithDuration:0.2 animations:^{
+		overlay.alpha = 1.0;
+		card.transform = CGAffineTransformIdentity;
+	}];
+}
+
 + (void)showSettingsInWindow:(UIWindow *)window {
 	if (!window) {
 		return;
@@ -815,6 +873,7 @@ static UIButton *MDButton(NSString *title, BOOL primary) {
 - (void)pasteMultilineTapped:(UIButton *)sender;
 - (void)choiceRowTapped:(UIButton *)sender;
 - (void)clearCacheTapped:(UIButton *)sender;
+- (void)copyShareLink:(UIButton *)sender;
 - (void)formatChanged:(UISegmentedControl *)sender;
 - (void)toggleChanged:(UISwitch *)sender;
 @end
@@ -881,6 +940,14 @@ static UIButton *MDButton(NSString *title, BOOL primary) {
 		}
 	}
 	[sender setTitle:@"Cleared" forState:UIControlStateNormal];
+}
+
+- (void)copyShareLink:(UIButton *)sender {
+	NSString *url = objc_getAssociatedObject(sender, @"url");
+	if (url.length > 0) {
+		[UIPasteboard generalPasteboard].string = url;
+	}
+	[sender setTitle:@"Copied" forState:UIControlStateNormal];
 }
 
 - (void)formatChanged:(UISegmentedControl *)sender {

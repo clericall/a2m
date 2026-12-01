@@ -5,6 +5,7 @@
 #import "MDLibraryScanner.h"
 #import "MDLog.h"
 #import "MDRuntimeDump.h"
+#import "MDShareServer.h"
 #import "MDUI.h"
 
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
@@ -311,6 +312,9 @@ static UIViewController *MDTopViewController(void) {
 			case MDMenuActionFixLyrics:
 				[strongSelf showFixLyricsPrompt];
 				break;
+			case MDMenuActionShare:
+				[strongSelf shareOnWiFi];
+				break;
 			case MDMenuActionSettings:
 				[MDUI showSettingsInWindow:MDKeyWindow()];
 				break;
@@ -325,6 +329,22 @@ static UIViewController *MDTopViewController(void) {
 				break;
 		}
 	}];
+}
+
+- (void)shareOnWiFi {
+	UIWindow *window = MDKeyWindow();
+	if (!window) {
+		return;
+	}
+	NSError *error = nil;
+	NSURL *url = [[MDShareServer sharedServer] startSharingWithError:&error];
+	if (!url) {
+		[self showResultWithTitle:@"Sharing Unavailable"
+						  message:error.localizedDescription ?: @"Sharing could not start."
+						  success:NO];
+		return;
+	}
+	[MDUI showShareInWindow:window url:url.absoluteString count:[[MDShareServer sharedServer] trackCount]];
 }
 
 - (void)showDocumentPicker {

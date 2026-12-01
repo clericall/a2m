@@ -8,6 +8,7 @@ typedef NS_ENUM(NSInteger, MDMenuAction) {
 	MDMenuActionSearch,
 	MDMenuActionBatchDownload,
 	MDMenuActionFixLyrics,
+	MDMenuActionShare,
 	MDMenuActionSettings,
 	MDMenuActionHelp,
 	MDMenuActionLyricsDebug,
@@ -57,6 +58,10 @@ typedef NS_ENUM(NSInteger, MDMenuAction) {
 				   message:(NSString *)message
 				   success:(BOOL)success
 					handler:(nullable void (^)(void))handler;
+
++ (void)showShareInWindow:(UIWindow *)window
+					  url:(NSString *)url
+					 count:(NSUInteger)count;
 
 + (void)showSettingsInWindow:(UIWindow *)window;
 + (void)showHelpInWindow:(UIWindow *)window;

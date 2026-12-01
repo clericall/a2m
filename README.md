@@ -59,6 +59,7 @@ Tapping the button opens a menu:
 - **Search by Name** — find a YouTube video by song or artist name.
 - **Batch Download** — paste several URLs, one per line, and download them in order.
 - **Fix Lyrics** — scan songs already in your library (or pick files) and embed lyrics from LRCLIB.
+- **Share on Wi-Fi** — serves your downloaded/imported songs at `http://<phone-ip>:45455/`. Another phone on the same Wi-Fi opens that link in Safari and can play the songs. This is not AirPlay and does not require a jailbreak on the other phone.
 - **Settings** — audio format, lyrics/artwork toggles, and cache cleanup.
 - **Help** — quick explanation of each option.
 
