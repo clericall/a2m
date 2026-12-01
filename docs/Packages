@@ -11,11 +11,11 @@ Depends: firmware (>= 15.0), mobilesubstrate
 Priority: optional
 Tag: purpose::extension, compatible::ios15, compatible::ios16
 Architecture: iphoneos-arm64
-Version: 1.10.5
-Installed-Size: 800
-Filename: debs/MusicDrop_1.10.5_iphoneos-arm64.deb
-Size: 236260
-MD5sum: 90f380fa1cf678fd768432b329b4844b
-SHA1: 2f85901d2ea10f20893bb5d97b4fe556411fafe0
-SHA256: 5a6ee483abc3500b2caf6adf7a994ba10b84963ace64d5c95537678450e022a4
+Version: 1.11.0
+Installed-Size: 832
+Filename: debs/MusicDrop_1.11.0_iphoneos-arm64.deb
+Size: 246700
+MD5sum: 94231fb6ed949746b910820800b917d0
+SHA1: 0667b0819b14d2914b4f503a87176aef074ace54
+SHA256: 5d5cda0b11389249fbdf5c7cd8be5189abe62ca33e4025fcbd6508e05284f93c
 

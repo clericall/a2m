@@ -7,16 +7,16 @@ Architectures: iphoneos-arm64
 Components: main
 Description: MusicDrop - import your own audio files directly into the Music app.
 Icon: CydiaIcon.png
-Date: Wed, 25 Nov 2026 06:51:51 +0000
+Date: Tue, 01 Dec 2026 07:01:34 +0000
 Homepage: https://clericall.github.io/a2m/
 
 MD5Sum:
- 3c374998ca613699be6ea158c675817c 790 Packages
- 1eca4c59908b7c2cb13372ea2f7a5422 532 Packages.gz
- b2775a99830fcd624ae702def2551f1d 595 Packages.bz2
- 0fc57b13189a31874a9d8170fb70b18a 612 Packages.xz
+ 37f0fa27888a0351079c98732d2cb694 790 Packages
+ 672f2823a5a066eeedcecd136e7dc9f4 532 Packages.gz
+ 6cd399a8c2911e6ba6b993e5e5a8aa9a 589 Packages.bz2
+ dc6df2145d5deea64e5a502d58ef7fda 608 Packages.xz
 SHA256:
- 828f14478cef5dcf22d65b256dbee1fa965acecefe89a281fa0621ed5dddbdde 790 Packages
- 552d5ddde266f542af0402a0f1528e7f057dcddb7434f692454591ec6569bcfe 532 Packages.gz
- b1886dd3fe070a4741e85648c256a5fb26cfe5f7c5645d12b55462369156471b 595 Packages.bz2
- cf949b894feb3442e0631d39d361f3662e4962d6c17780117eeb36bc7d4fa0f7 612 Packages.xz
+ 80a9827411c7db0be52210347859c012ff81ec09f6e6eb0eff17ecf047a2edd1 790 Packages
+ 8946219cdbb4a12149185564aacdee9dc84efce6c72148ca27182320565a0788 532 Packages.gz
+ 317f5a7ceb877d593a2d6a8de0e7f3445b41b6cdfb18358a70ee3528155198bf 589 Packages.bz2
+ a97c4324b8b1da115090e6a1df18c673de3e8e687af8688b67f9f97b6cd03767 608 Packages.xz

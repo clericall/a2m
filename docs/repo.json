@@ -2,23 +2,23 @@
   "name": "MusicDrop",
   "origin": "MusicDrop",
   "description": "MusicDrop - import your own audio files directly into the Music app.",
-  "generated": "2026-11-25T06:51:51.967179+00:00",
+  "generated": "2026-12-01T07:01:34.263603+00:00",
   "packages": [
     {
       "package": "com.musiccc.musicdrop",
       "name": "MusicDrop",
-      "version": "1.10.5",
+      "version": "1.11.0",
       "architecture": "iphoneos-arm64",
       "description": "Import your own audio files into the Music app, on-device.",
-      "filename": "debs/MusicDrop_1.10.5_iphoneos-arm64.deb",
-      "size": 236260,
-      "sha256": "5a6ee483abc3500b2caf6adf7a994ba10b84963ace64d5c95537678450e022a4"
+      "filename": "debs/MusicDrop_1.11.0_iphoneos-arm64.deb",
+      "size": 246700,
+      "sha256": "5d5cda0b11389249fbdf5c7cd8be5189abe62ca33e4025fcbd6508e05284f93c"
     }
   ],
   "package": "com.musiccc.musicdrop",
-  "version": "1.10.5",
+  "version": "1.11.0",
   "architecture": "iphoneos-arm64",
-  "filename": "debs/MusicDrop_1.10.5_iphoneos-arm64.deb",
-  "size": 236260,
-  "sha256": "5a6ee483abc3500b2caf6adf7a994ba10b84963ace64d5c95537678450e022a4"
+  "filename": "debs/MusicDrop_1.11.0_iphoneos-arm64.deb",
+  "size": 246700,
+  "sha256": "5d5cda0b11389249fbdf5c7cd8be5189abe62ca33e4025fcbd6508e05284f93c"
 }
